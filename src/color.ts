@@ -120,6 +120,13 @@ export class Color {
 		return this.#rgba;
 	}
 
+	setRgba(rgba: [number, number, number, number]): void {
+		this.#rgba[0] = rgba[0];
+		this.#rgba[1] = rgba[1];
+		this.#rgba[2] = rgba[2];
+		this.#rgba[3] = rgba[3];
+	}
+
 	set red(red) {
 		this.#rgba[0] = red;
 	}

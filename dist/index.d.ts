@@ -14,6 +14,7 @@ export declare class Color {
     getHue(): number;
     getHsl(): [number, number, number];
     getRgba(): [number, number, number, number];
+    setRgba(rgba: [number, number, number, number]): void;
     set red(red: number);
     get red(): number;
     set green(green: number);
