@@ -1,6 +1,7 @@
 export * from './color';
 export * from './console/console';
 export * from './map/map2';
+export * from './misc/bugreporter';
 export * from './misc/fpscounter';
 export * from './misc/httpstatus';
 export * from './misc/image';

@@ -1,3 +1,17 @@
+export declare type BugReport = {
+    severity: BugSeverity;
+    message: string;
+};
+
+export declare class BugReporter {
+    #private;
+    static addEventListener(type: string, callback: EventListenerOrEventListenerObject | null, options?: AddEventListenerOptions | boolean): void;
+    static removeEventListener(type: string, callback: EventListenerOrEventListenerObject | null, options?: EventListenerOptions | boolean): void;
+    static reportBug(severity: BugSeverity, message: string): void;
+}
+
+export declare type BugSeverity = 'info' | 'debug' | 'warning' | 'error';
+
 export declare class Color {
     #private;
     constructor({ red, green, blue, alpha, hex }?: {
