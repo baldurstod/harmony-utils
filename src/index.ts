@@ -10,4 +10,5 @@ export * from './misc/path';
 export * from './misc/queue';
 export * from './misc/staticeventtarget';
 export * from './once';
+export * from './set/set2';
 export * from './timeout';

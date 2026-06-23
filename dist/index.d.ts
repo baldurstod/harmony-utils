@@ -164,6 +164,27 @@ export declare class Queue<T> {
     dequeue(): T | null;
 }
 
+/**
+ * Set2 holds a key-key pair using an underlying Set
+ * Any value can be used as either keys
+ */
+export declare class Set2<K1, K2> {
+    #private;
+    clear(): void;
+    delete(key1: K1, key2: K2): boolean;
+    forEach(callbackfn: (key1: K1, key2: K2, map: Set2<K1, K2>) => void, thisArg?: unknown): void;
+    getMap(): Map<K1, Set<K2>>;
+    getSubSet(key1: K1): Set<K2> | undefined;
+    has(key1: K1, key2: K2): boolean;
+    add(key1: K1, key2: K2): this;
+    get size(): number;
+    [Symbol.iterator]: () => Set2Iterator<[K1, K2]>;
+}
+
+declare interface Set2Iterator<T> extends IteratorObject<T, BuiltinIteratorReturn, unknown> {
+    [Symbol.iterator](): Set2Iterator<T>;
+}
+
 export declare function setTimeoutPromise(timeout: number, signal?: AbortSignal): Promise<void>;
 
 /**
