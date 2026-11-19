@@ -301,6 +301,23 @@ function infoMap(message, key, value) {
     messageMap('info', message, key, value);
 }
 
+async function fetchApi(host, action, version, params = {}) {
+    const requestId = crypto.randomUUID();
+    const response = await fetch(new URL('/api', host), {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-Request-ID': requestId,
+        },
+        body: JSON.stringify({
+            action: action,
+            version: version,
+            params: params,
+        }),
+    });
+    return { requestId: requestId, response: await response.json() };
+}
+
 /**
  * Set2 holds a key-key pair using an underlying Set
  * Any value can be used as either keys
@@ -674,4 +691,4 @@ function setTimeoutPromise(timeout, signal) {
     });
 }
 
-export { BugReporter, Color, FpsCounter, Map2, MyEventTarget, Queue, Set2, StaticEventTarget, debugMap, debugOnce, debugSet, errorMap, errorOnce, errorSet, fileToImage, infoMap, infoOnce, infoSet, isHTTPSuccess, joinPath, logMap, logOnce, logSet, once, setTimeoutPromise, toHumanReadable, warnMap, warnOnce, warnSet };
+export { BugReporter, Color, FpsCounter, Map2, MyEventTarget, Queue, Set2, StaticEventTarget, debugMap, debugOnce, debugSet, errorMap, errorOnce, errorSet, fetchApi, fileToImage, infoMap, infoOnce, infoSet, isHTTPSuccess, joinPath, logMap, logOnce, logSet, once, setTimeoutPromise, toHumanReadable, warnMap, warnOnce, warnSet };

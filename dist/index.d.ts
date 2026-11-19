@@ -1,3 +1,10 @@
+export declare type ApiResponse<T> = {
+    success: boolean;
+    error?: string;
+    error_18n?: string;
+    result?: T;
+};
+
 export declare type BugReport = {
     severity: BugSeverity;
     message: string;
@@ -54,6 +61,11 @@ export declare function errorSet(message: string, value: ErrorValue): void;
 
 declare interface ErrorValue {
 }
+
+export declare function fetchApi<T>(host: string, action: string, version: number, params?: object): Promise<{
+    requestId: string;
+    response: ApiResponse<T>;
+}>;
 
 /**
  * Create an image from a file.
