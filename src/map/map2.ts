@@ -5,6 +5,14 @@
 export class Map2<K1, K2, V> {
 	#map = new Map<K1, Map<K2, V>>();
 
+	constructor(source?: Map2<K1, K2, V>) {
+		if (source) {
+			for (const [k, v] of source.#map) {
+				this.#map.set(k, new Map(v));
+			}
+		}
+	}
+
 	clear(): void {
 		this.#map.clear();
 	}
@@ -59,6 +67,10 @@ export class Map2<K1, K2, V> {
 	}
 
 	[Symbol.iterator] = (): Map2Iterator<[K1, K2, V]> => {
+		return this.entries();
+	}
+
+	entries(): Map2Iterator<[K1, K2, V]> {
 		const iterator1 = this.#map.entries();
 		let iterator2: MapIterator<[K2, V]> | null = null;
 
@@ -92,6 +104,6 @@ export class Map2<K1, K2, V> {
 	}
 }
 
-interface Map2Iterator<T> extends IteratorObject<T, BuiltinIteratorReturn, unknown> {
+export interface Map2Iterator<T> extends IteratorObject<T, BuiltinIteratorReturn, unknown> {
 	[Symbol.iterator](): Map2Iterator<T>;
 }

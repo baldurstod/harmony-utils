@@ -144,6 +144,13 @@ class Color {
  */
 class Map2 {
     #map = new Map();
+    constructor(source) {
+        if (source) {
+            for (const [k, v] of source.#map) {
+                this.#map.set(k, new Map(v));
+            }
+        }
+    }
     clear() {
         this.#map.clear();
     }
@@ -182,6 +189,9 @@ class Map2 {
         return size;
     }
     [Symbol.iterator] = () => {
+        return this.entries();
+    };
+    entries() {
         const iterator1 = this.#map.entries();
         let iterator2 = null;
         let current1;
@@ -206,7 +216,7 @@ class Map2 {
                 return this;
             },
         };
-    };
+    }
 }
 
 let messages;
@@ -703,4 +713,4 @@ function setTimeoutPromise(timeout, signal) {
     });
 }
 
-export { BugReporter, Color, FpsCounter, Map2, MyEventTarget, Queue, Set2, StaticEventTarget, debugMap, debugOnce, debugSet, errorMap, errorOnce, errorSet, fetchApi, fileToImage, infoMap, infoOnce, infoSet, isHTTPSuccess, joinPath, logMap, logOnce, logSet, once, setTimeoutPromise, toHumanReadable, warnMap, warnOnce, warnSet };
+export { BugReporter, Color, FpsCounter, Map2, MyEventTarget, Queue, Set2, StaticEventTarget, debugMap, debugOnce, debugSet, errorMap, errorOnce, errorSet, fetchApi, fileToBase64, fileToImage, infoMap, infoOnce, infoSet, isHTTPSuccess, joinPath, logMap, logOnce, logSet, once, setTimeoutPromise, toHumanReadable, warnMap, warnOnce, warnSet };

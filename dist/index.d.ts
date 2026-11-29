@@ -151,6 +151,7 @@ export declare function logSet(message: string, value: ErrorValue): void;
  */
 export declare class Map2<K1, K2, V> {
     #private;
+    constructor(source?: Map2<K1, K2, V>);
     clear(): void;
     delete(key1: K1, key2: K2): boolean;
     forEach(callbackfn: (value: V, key1: K1, key2: K2, map: Map2<K1, K2, V>) => void, thisArg?: unknown): void;
@@ -161,9 +162,10 @@ export declare class Map2<K1, K2, V> {
     set(key1: K1, key2: K2, value: V): this;
     get size(): number;
     [Symbol.iterator]: () => Map2Iterator<[K1, K2, V]>;
+    entries(): Map2Iterator<[K1, K2, V]>;
 }
 
-declare interface Map2Iterator<T> extends IteratorObject<T, BuiltinIteratorReturn, unknown> {
+export declare interface Map2Iterator<T> extends IteratorObject<T, BuiltinIteratorReturn, unknown> {
     [Symbol.iterator](): Map2Iterator<T>;
 }
 
