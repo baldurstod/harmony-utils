@@ -3,6 +3,7 @@ export * from './console/console';
 export * from './fetch/fetchapi';
 export * from './map/map2';
 export * from './misc/bugreporter';
+export * from './misc/file';
 export * from './misc/fpscounter';
 export * from './misc/httpstatus';
 export * from './misc/image';

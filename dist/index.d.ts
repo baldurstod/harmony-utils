@@ -68,6 +68,13 @@ export declare function fetchApi<T>(host: string, action: string, version: numbe
 }>;
 
 /**
+ * Get the file content as a base64 string.
+ * @param file The file
+ * @returns A promise that resolve to a string or null
+ */
+export declare const fileToBase64: (file: File) => Promise<string | null>;
+
+/**
  * Create an image from a file.
  * @param file The file containing an image.
  * @returns A promise that fulfills to a decoded image or null
