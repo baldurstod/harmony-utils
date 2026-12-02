@@ -1,6 +1,6 @@
 {
 	"name": "harmony-utils",
-	"version": "0.17.1",
+	"version": "0.18.0",
 	"main": "dist/index.js",
 	"types": "dist/index.d.ts",
 	"type": "module",
@@ -8,7 +8,8 @@
 		"lint": "clear && npx eslint ./src/",
 		"test": "node test.js",
 		"testpath": "clear && rollup -c && node ./test/testpath.js",
-		"testset2": "clear && rollup -c && node ./test/testset2.js"
+		"testset2": "clear && rollup -c && node ./test/testset2.js",
+		"testmap3": "clear && rollup -c && node ./test/testmap3.js"
 	},
 	"devDependencies": {
 		"@eslint/js": "^9.39.1",

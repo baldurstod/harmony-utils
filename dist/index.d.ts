@@ -169,6 +169,31 @@ export declare interface Map2Iterator<T> extends IteratorObject<T, BuiltinIterat
     [Symbol.iterator](): Map2Iterator<T>;
 }
 
+/**
+ * Map3 holds a key-key-key-value quadruplet using an underlying Map
+ * Any value can be used as either keys or value
+ */
+export declare class Map3<K1, K2, K3, V> {
+    #private;
+    constructor(source?: Map3<K1, K2, K3, V>);
+    clear(): void;
+    delete(key1: K1, key2: K2, key3: K3): boolean;
+    forEach(callbackfn: (value: V, key1: K1, key2: K2, key3: K3, map: Map3<K1, K2, K3, V>) => void, thisArg?: unknown): void;
+    get(key1: K1, key2: K2, key3: K3): V | undefined;
+    getMap(): Map<K1, Map<K2, Map<K3, V>>>;
+    getSubMap(key1: K1): Map<K2, Map<K3, V>> | undefined;
+    getSubMap2(key1: K1, key2: K2): Map<K3, V> | undefined;
+    has(key1: K1, key2: K2, key3: K3): boolean;
+    set(key1: K1, key2: K2, key3: K3, value: V): this;
+    get size(): number;
+    [Symbol.iterator]: () => Map3Iterator<[K1, K2, K3, V]>;
+    entries(): Map3Iterator<[K1, K2, K3, V]>;
+}
+
+export declare interface Map3Iterator<T> extends IteratorObject<T, BuiltinIteratorReturn, unknown> {
+    [Symbol.iterator](): Map3Iterator<T>;
+}
+
 declare type MyEventListener<E extends Event = Event> = (evt: E) => void;
 
 declare interface MyEventListenerObject<E extends Event = Event> {

@@ -96,7 +96,7 @@ export class Map2<K1, K2, V> {
 		}
 
 		return {
-			next: next,
+			next,
 			[Symbol.iterator](): Map2Iterator<[K1, K2, V]> {
 				return this;
 			},

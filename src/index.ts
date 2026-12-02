@@ -2,6 +2,7 @@ export * from './color';
 export * from './console/console';
 export * from './fetch/fetchapi';
 export * from './map/map2';
+export * from './map/map3';
 export * from './misc/bugreporter';
 export * from './misc/file';
 export * from './misc/fpscounter';

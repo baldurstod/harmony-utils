@@ -211,7 +211,7 @@ class Map2 {
             return { value: [current1.value[0], current2.value[0], current2.value[1]], done: false };
         };
         return {
-            next: next,
+            next,
             [Symbol.iterator]() {
                 return this;
             },
@@ -326,6 +326,117 @@ async function fetchApi(host, action, version, params = {}) {
         }),
     });
     return { requestId: requestId, response: await response.json() };
+}
+
+/**
+ * Map3 holds a key-key-key-value quadruplet using an underlying Map
+ * Any value can be used as either keys or value
+ */
+class Map3 {
+    #map = new Map();
+    constructor(source) {
+        if (source) {
+            for (const [k1, v1] of source.#map) {
+                const m1 = new Map();
+                this.#map.set(k1, m1);
+                for (const [k2, v2] of v1) {
+                    m1.set(k2, new Map(v2));
+                }
+            }
+        }
+    }
+    clear() {
+        this.#map.clear();
+    }
+    delete(key1, key2, key3) {
+        return this.#map.get(key1)?.get(key2)?.delete(key3) ?? false;
+    }
+    forEach(callbackfn, thisArg) {
+        this.#map.forEach((value, key1) => {
+            value.forEach((value, key2) => {
+                value.forEach((value, key3) => {
+                    callbackfn.call(thisArg, value, key1, key2, key3, this);
+                });
+            });
+        });
+    }
+    get(key1, key2, key3) {
+        return this.#map.get(key1)?.get(key2)?.get(key3);
+    }
+    getMap() {
+        return this.#map;
+    }
+    getSubMap(key1) {
+        return this.#map.get(key1);
+    }
+    getSubMap2(key1, key2) {
+        return this.#map.get(key1)?.get(key2);
+    }
+    has(key1, key2, key3) {
+        return this.#map.get(key1)?.get(key2)?.has(key3) ?? false;
+    }
+    set(key1, key2, key3, value) {
+        let k1 = this.#map.get(key1);
+        if (k1 === undefined) {
+            k1 = new Map();
+            this.#map.set(key1, k1);
+        }
+        let k2 = k1.get(key2);
+        if (k2 === undefined) {
+            k2 = new Map();
+            k1.set(key2, k2);
+        }
+        k2.set(key3, value);
+        return this;
+    }
+    get size() {
+        let size = 0;
+        for (const [, m1] of this.#map) {
+            for (const [, m2] of m1) {
+                size += m2.size;
+            }
+        }
+        return size;
+    }
+    [Symbol.iterator] = () => {
+        return this.entries();
+    };
+    entries() {
+        const iterator1 = this.#map.entries();
+        let iterator2 = null;
+        let iterator3 = null;
+        let current1;
+        let current2;
+        const next = () => {
+            if (iterator2 == null) {
+                current1 = iterator1.next();
+                if (current1.done) {
+                    return { done: true };
+                }
+                iterator2 = current1.value[1].entries();
+            }
+            if (iterator3 == null) {
+                current2 = iterator2.next();
+                if (current2.done) {
+                    iterator2 = null;
+                    return next();
+                }
+                iterator3 = current2.value[1].entries();
+            }
+            const current3 = iterator3.next();
+            if (current3.done) {
+                iterator3 = null;
+                return next();
+            }
+            return { value: [current1.value[0], current2.value[0], current3.value[0], current3.value[1]], done: false };
+        };
+        return {
+            next,
+            [Symbol.iterator]() {
+                return this;
+            },
+        };
+    }
 }
 
 /**
@@ -713,4 +824,4 @@ function setTimeoutPromise(timeout, signal) {
     });
 }
 
-export { BugReporter, Color, FpsCounter, Map2, MyEventTarget, Queue, Set2, StaticEventTarget, debugMap, debugOnce, debugSet, errorMap, errorOnce, errorSet, fetchApi, fileToBase64, fileToImage, infoMap, infoOnce, infoSet, isHTTPSuccess, joinPath, logMap, logOnce, logSet, once, setTimeoutPromise, toHumanReadable, warnMap, warnOnce, warnSet };
+export { BugReporter, Color, FpsCounter, Map2, Map3, MyEventTarget, Queue, Set2, StaticEventTarget, debugMap, debugOnce, debugSet, errorMap, errorOnce, errorSet, fetchApi, fileToBase64, fileToImage, infoMap, infoOnce, infoSet, isHTTPSuccess, joinPath, logMap, logOnce, logSet, once, setTimeoutPromise, toHumanReadable, warnMap, warnOnce, warnSet };
