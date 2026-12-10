@@ -4,7 +4,7 @@
  * https://bugzilla.mozilla.org/show_bug.cgi?id=1473306
  */
 export class MyEventTarget<T extends string = string, E extends Event = Event> {
-	#eventTarget = new EventTarget();
+	readonly #eventTarget = new EventTarget();
 
 	addEventListener(type: T, callback: MyEventListenerOrEventListenerObject<E> | null, options?: AddEventListenerOptions | boolean): void {
 		this.#eventTarget.addEventListener(type, callback as EventListenerOrEventListenerObject, options);
@@ -23,10 +23,10 @@ export class MyEventTarget<T extends string = string, E extends Event = Event> {
 	}
 }
 
-type MyEventListenerOrEventListenerObject<E extends Event = Event> = MyEventListener<E> | MyEventListenerObject<E>;
+export type MyEventListenerOrEventListenerObject<E extends Event = Event> = MyEventListener<E> | MyEventListenerObject<E>;
 
-type MyEventListener<E extends Event = Event> = (evt: E) => void;
+export type MyEventListener<E extends Event = Event> = (evt: E) => void;
 
-interface MyEventListenerObject<E extends Event = Event> {
+export interface MyEventListenerObject<E extends Event = Event> {
 	handleEvent(object: E): void;
 }

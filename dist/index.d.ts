@@ -49,13 +49,13 @@ export declare class Color {
 
 export declare function debugMap(message: string, key: ErrorValue, value?: ErrorValue): void;
 
-export declare function debugOnce(message: string, max?: number): void;
+export declare function debugOnce(message: string, payload?: any, max?: number): void;
 
 export declare function debugSet(message: string, value: ErrorValue): void;
 
 export declare function errorMap(message: string, key: ErrorValue, value?: ErrorValue): void;
 
-export declare function errorOnce(message: string, max?: number): void;
+export declare function errorOnce(message: string, payload?: any, max?: number): void;
 
 export declare function errorSet(message: string, value: ErrorValue): void;
 
@@ -116,7 +116,7 @@ export declare class FpsCounter {
 
 export declare function infoMap(message: string, key: ErrorValue, value?: ErrorValue): void;
 
-export declare function infoOnce(message: string, max?: number): void;
+export declare function infoOnce(message: string, payload?: any, max?: number): void;
 
 export declare function infoSet(message: string, value: ErrorValue): void;
 
@@ -141,7 +141,7 @@ export declare function joinPath(...segments: string[]): string;
 
 export declare function logMap(message: string, key: ErrorValue, value?: ErrorValue): void;
 
-export declare function logOnce(message: string, max?: number): void;
+export declare function logOnce(message: string, payload?: any, max?: number): void;
 
 export declare function logSet(message: string, value: ErrorValue): void;
 
@@ -194,13 +194,13 @@ export declare interface Map3Iterator<T> extends IteratorObject<T, BuiltinIterat
     [Symbol.iterator](): Map3Iterator<T>;
 }
 
-declare type MyEventListener<E extends Event = Event> = (evt: E) => void;
+export declare type MyEventListener<E extends Event = Event> = (evt: E) => void;
 
-declare interface MyEventListenerObject<E extends Event = Event> {
+export declare interface MyEventListenerObject<E extends Event = Event> {
     handleEvent(object: E): void;
 }
 
-declare type MyEventListenerOrEventListenerObject<E extends Event = Event> = MyEventListener<E> | MyEventListenerObject<E>;
+export declare type MyEventListenerOrEventListenerObject<E extends Event = Event> = MyEventListener<E> | MyEventListenerObject<E>;
 
 /**
  * The purpose of this class is to circumvent the bug below
@@ -223,6 +223,13 @@ export declare class Queue<T> {
     enqueue(value: T): void;
     dequeue(): T | null;
 }
+
+/**
+ * Get the file content as string.
+ * @param file The file
+ * @returns A promise that resolve to a string or null
+ */
+export declare const readFileAsText: (file: File) => Promise<string | null>;
 
 /**
  * Set2 holds a key-key pair using an underlying Set
@@ -261,7 +268,7 @@ export declare function toHumanReadable(input: number, precision?: number): stri
 
 export declare function warnMap(message: string, key: ErrorValue, value?: ErrorValue): void;
 
-export declare function warnOnce(message: string, max?: number): void;
+export declare function warnOnce(message: string, payload?: any, max?: number): void;
 
 export declare function warnSet(message: string, value: ErrorValue): void;
 

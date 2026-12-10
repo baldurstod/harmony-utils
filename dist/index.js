@@ -222,7 +222,7 @@ class Map2 {
 let messages;
 let messagesSet;
 let messagesMap;
-function messageOnce(level, message, max) {
+function messageOnce(level, message, payload, max) {
     if (!messages) {
         messages = new Map2();
     }
@@ -232,23 +232,28 @@ function messageOnce(level, message, max) {
     const newCount = messages.get(level, message) + 1;
     messages.set(level, message, newCount);
     if (newCount <= max) {
-        console[level](message);
+        if (payload !== undefined) {
+            console[level](message, payload);
+        }
+        else {
+            console[level](message);
+        }
     }
 }
-function errorOnce(message, max = 1) {
-    messageOnce('error', message, max);
+function errorOnce(message, payload = {}, max = 1) {
+    messageOnce('error', message, payload, max);
 }
-function warnOnce(message, max = 1) {
-    messageOnce('warn', message, max);
+function warnOnce(message, payload = {}, max = 1) {
+    messageOnce('warn', message, payload, max);
 }
-function debugOnce(message, max = 1) {
-    messageOnce('debug', message, max);
+function debugOnce(message, payload = {}, max = 1) {
+    messageOnce('debug', message, payload, max);
 }
-function logOnce(message, max = 1) {
-    messageOnce('log', message, max);
+function logOnce(message, payload = {}, max = 1) {
+    messageOnce('log', message, payload, max);
 }
-function infoOnce(message, max = 1) {
-    messageOnce('info', message, max);
+function infoOnce(message, payload = {}, max = 1) {
+    messageOnce('info', message, payload, max);
 }
 function messageSet(level, message, value) {
     if (!messagesSet) {
@@ -541,6 +546,17 @@ const fileToBase64 = (file) => new Promise(resolve => {
     reader.onload = () => resolve(reader.result);
     reader.onerror = () => resolve(null);
 });
+/**
+ * Get the file content as string.
+ * @param file The file
+ * @returns A promise that resolve to a string or null
+ */
+const readFileAsText = (file) => new Promise(resolve => {
+    const reader = new FileReader();
+    reader.readAsText(file);
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => resolve(null);
+});
 
 /**
  * An utility class that either count frames per second or quantity per second, averaging the last N samples
@@ -824,4 +840,4 @@ function setTimeoutPromise(timeout, signal) {
     });
 }
 
-export { BugReporter, Color, FpsCounter, Map2, Map3, MyEventTarget, Queue, Set2, StaticEventTarget, debugMap, debugOnce, debugSet, errorMap, errorOnce, errorSet, fetchApi, fileToBase64, fileToImage, infoMap, infoOnce, infoSet, isHTTPSuccess, joinPath, logMap, logOnce, logSet, once, setTimeoutPromise, toHumanReadable, warnMap, warnOnce, warnSet };
+export { BugReporter, Color, FpsCounter, Map2, Map3, MyEventTarget, Queue, Set2, StaticEventTarget, debugMap, debugOnce, debugSet, errorMap, errorOnce, errorSet, fetchApi, fileToBase64, fileToImage, infoMap, infoOnce, infoSet, isHTTPSuccess, joinPath, logMap, logOnce, logSet, once, readFileAsText, setTimeoutPromise, toHumanReadable, warnMap, warnOnce, warnSet };

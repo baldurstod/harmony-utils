@@ -7,7 +7,7 @@ let messages: Map2<ErrorLevel, string, number>;
 let messagesSet: Map2<ErrorLevel, string, Set<ErrorValue>>;
 let messagesMap: Map2<ErrorLevel, string, Map<ErrorValue, ErrorValue | undefined>>;
 
-function messageOnce(level: ErrorLevel, message: string, max: number): void {
+function messageOnce(level: ErrorLevel, message: string, payload: any, max: number): void {
 	if (!messages) {
 		messages = new Map2<ErrorLevel, string, number>();
 	}
@@ -19,28 +19,32 @@ function messageOnce(level: ErrorLevel, message: string, max: number): void {
 	messages.set(level, message, newCount);
 
 	if (newCount <= max) {
-		console[level](message);
+		if (payload !== undefined) {
+			console[level](message, payload);
+		} else {
+			console[level](message);
+		}
 	}
 }
 
-export function errorOnce(message: string, max = 1): void {
-	messageOnce('error', message, max);
+export function errorOnce(message: string, payload: any = {}, max = 1): void {
+	messageOnce('error', message, payload, max);
 }
 
-export function warnOnce(message: string, max = 1): void {
-	messageOnce('warn', message, max);
+export function warnOnce(message: string, payload: any = {}, max = 1): void {
+	messageOnce('warn', message, payload, max);
 }
 
-export function debugOnce(message: string, max = 1): void {
-	messageOnce('debug', message, max);
+export function debugOnce(message: string, payload: any = {}, max = 1): void {
+	messageOnce('debug', message, payload, max);
 }
 
-export function logOnce(message: string, max = 1): void {
-	messageOnce('log', message, max);
+export function logOnce(message: string, payload: any = {}, max = 1): void {
+	messageOnce('log', message, payload, max);
 }
 
-export function infoOnce(message: string, max = 1): void {
-	messageOnce('info', message, max);
+export function infoOnce(message: string, payload: any = {}, max = 1): void {
+	messageOnce('info', message, payload, max);
 }
 
 function messageSet(level: ErrorLevel, message: string, value: ErrorValue): void {
