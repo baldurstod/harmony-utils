@@ -32,7 +32,7 @@ export class Map3<K1, K2, K3, V> {
 					(value: Map<K3, V>, key2: K2) => {
 						value.forEach(
 							(value: V, key3: K3) => {
-								callbackfn.call(thisArg, value, key1, key2, key3, this)
+								callbackfn.call(thisArg, value, key1, key2, key3, this);
 							}
 						)
 					}

@@ -15,4 +15,5 @@ export * from './misc/queue';
 export * from './misc/staticeventtarget';
 export * from './once';
 export * from './set/set2';
+export * from './set/set3';
 export * from './timeout';

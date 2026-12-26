@@ -252,6 +252,28 @@ declare interface Set2Iterator<T> extends IteratorObject<T, BuiltinIteratorRetur
     [Symbol.iterator](): Set2Iterator<T>;
 }
 
+/**
+ * Set3 holds a key-key-key tuple using underlying Maps / Set
+ * Any value can be used as either keys
+ */
+export declare class Set3<K1, K2, K3> {
+    #private;
+    clear(): void;
+    delete(key1: K1, key2: K2, key3: K3): boolean;
+    forEach(callbackfn: (key1: K1, key2: K2, key3: K3, set: Set3<K1, K2, K3>) => void, thisArg?: unknown): void;
+    getMap(): Map<K1, Map<K2, Set<K3>>>;
+    getSubSet(key1: K1, key2: K2): Set<K3> | undefined;
+    has(key1: K1, key2: K2, key3: K3): boolean;
+    add(key1: K1, key2: K2, key3: K3): this;
+    get size(): number;
+    [Symbol.iterator]: () => Set3Iterator<[K1, K2, K3]>;
+    entries(): Set3Iterator<[K1, K2, K3]>;
+}
+
+declare interface Set3Iterator<T> extends IteratorObject<T, BuiltinIteratorReturn, unknown> {
+    [Symbol.iterator](): Set3Iterator<T>;
+}
+
 export declare function setTimeoutPromise(timeout: number, signal?: AbortSignal): Promise<void>;
 
 /**

@@ -822,6 +822,98 @@ function once(fn, context) {
     };
 }
 
+/**
+ * Set3 holds a key-key-key tuple using underlying Maps / Set
+ * Any value can be used as either keys
+ */
+class Set3 {
+    #map = new Map();
+    clear() {
+        this.#map.clear();
+    }
+    delete(key1, key2, key3) {
+        return this.#map.get(key1)?.get(key2)?.delete(key3) ?? false;
+    }
+    forEach(callbackfn, thisArg) {
+        this.#map.forEach((value, key1) => {
+            value.forEach((value, key2) => {
+                value.forEach((key3) => {
+                    callbackfn.call(thisArg, key1, key2, key3, this);
+                });
+            });
+        });
+    }
+    getMap() {
+        return this.#map;
+    }
+    getSubSet(key1, key2) {
+        return this.#map.get(key1)?.get(key2);
+    }
+    has(key1, key2, key3) {
+        return this.#map.get(key1)?.get(key2)?.has(key3) ?? false;
+    }
+    add(key1, key2, key3) {
+        let k1 = this.#map.get(key1);
+        if (k1 === undefined) {
+            k1 = new Map();
+            this.#map.set(key1, k1);
+        }
+        let k2 = k1.get(key2);
+        if (k2 === undefined) {
+            k2 = new Set();
+            k1.set(key2, k2);
+        }
+        k2.add(key3);
+        return this;
+    }
+    get size() {
+        let size = 0;
+        for (const [, m] of this.#map) {
+            size += m.size;
+        }
+        return size;
+    }
+    [Symbol.iterator] = () => {
+        return this.entries();
+    };
+    entries() {
+        const iterator1 = this.#map.entries();
+        let iterator2 = null;
+        let iterator3 = null;
+        let current1;
+        let current2;
+        const next = () => {
+            if (iterator2 == null) {
+                current1 = iterator1.next();
+                if (current1.done) {
+                    return { done: true };
+                }
+                iterator2 = current1.value[1].entries();
+            }
+            if (iterator3 == null) {
+                current2 = iterator2.next();
+                if (current2.done) {
+                    iterator2 = null;
+                    return next();
+                }
+                iterator3 = current2.value[1].entries();
+            }
+            const current3 = iterator3.next();
+            if (current3.done) {
+                iterator3 = null;
+                return next();
+            }
+            return { value: [current1.value[0], current2.value[0], current3.value[0]], done: false };
+        };
+        return {
+            next,
+            [Symbol.iterator]() {
+                return this;
+            },
+        };
+    }
+}
+
 function setTimeoutPromise(timeout, signal) {
     return new Promise((resolve, reject) => {
         const timeoutID = setTimeout(resolve, timeout);
@@ -840,4 +932,4 @@ function setTimeoutPromise(timeout, signal) {
     });
 }
 
-export { BugReporter, Color, FpsCounter, Map2, Map3, MyEventTarget, Queue, Set2, StaticEventTarget, debugMap, debugOnce, debugSet, errorMap, errorOnce, errorSet, fetchApi, fileToBase64, fileToImage, infoMap, infoOnce, infoSet, isHTTPSuccess, joinPath, logMap, logOnce, logSet, once, readFileAsText, setTimeoutPromise, toHumanReadable, warnMap, warnOnce, warnSet };
+export { BugReporter, Color, FpsCounter, Map2, Map3, MyEventTarget, Queue, Set2, Set3, StaticEventTarget, debugMap, debugOnce, debugSet, errorMap, errorOnce, errorSet, fetchApi, fileToBase64, fileToImage, infoMap, infoOnce, infoSet, isHTTPSuccess, joinPath, logMap, logOnce, logSet, once, readFileAsText, setTimeoutPromise, toHumanReadable, warnMap, warnOnce, warnSet };
