@@ -61,8 +61,10 @@ export class Set3<K1, K2, K3> {
 	get size(): number {
 		let size = 0
 
-		for (const [, m] of this.#map) {
-			size += m.size;
+		for (const [, m1] of this.#map) {
+			for (const [, m2] of m1) {
+				size += m2.size;
+			}
 		}
 
 		return size;
