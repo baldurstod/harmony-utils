@@ -5,6 +5,8 @@ export declare type ApiResponse<T> = {
     result?: T;
 };
 
+export declare function base64ToArrayBuffer(base64: string): ArrayBuffer;
+
 export declare type BugReport = {
     severity: BugSeverity;
     message: string;

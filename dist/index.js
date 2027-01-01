@@ -444,6 +444,15 @@ class Map3 {
     }
 }
 
+function base64ToArrayBuffer(base64) {
+    const binaryString = atob(base64);
+    const bytes = new Uint8Array(binaryString.length);
+    for (var i = 0; i < binaryString.length; i++) {
+        bytes[i] = binaryString.charCodeAt(i);
+    }
+    return bytes.buffer;
+}
+
 /**
  * Set2 holds a key-key pair using an underlying Set
  * Any value can be used as either keys
@@ -868,8 +877,10 @@ class Set3 {
     }
     get size() {
         let size = 0;
-        for (const [, m] of this.#map) {
-            size += m.size;
+        for (const [, m1] of this.#map) {
+            for (const [, m2] of m1) {
+                size += m2.size;
+            }
         }
         return size;
     }
@@ -932,4 +943,4 @@ function setTimeoutPromise(timeout, signal) {
     });
 }
 
-export { BugReporter, Color, FpsCounter, Map2, Map3, MyEventTarget, Queue, Set2, Set3, StaticEventTarget, debugMap, debugOnce, debugSet, errorMap, errorOnce, errorSet, fetchApi, fileToBase64, fileToImage, infoMap, infoOnce, infoSet, isHTTPSuccess, joinPath, logMap, logOnce, logSet, once, readFileAsText, setTimeoutPromise, toHumanReadable, warnMap, warnOnce, warnSet };
+export { BugReporter, Color, FpsCounter, Map2, Map3, MyEventTarget, Queue, Set2, Set3, StaticEventTarget, base64ToArrayBuffer, debugMap, debugOnce, debugSet, errorMap, errorOnce, errorSet, fetchApi, fileToBase64, fileToImage, infoMap, infoOnce, infoSet, isHTTPSuccess, joinPath, logMap, logOnce, logSet, once, readFileAsText, setTimeoutPromise, toHumanReadable, warnMap, warnOnce, warnSet };
